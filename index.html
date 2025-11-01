@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahar Reda Helmy El Ghareb — Network Security Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-dark: #0a0e27;
+      --bg-darker: #050817;
+      --card-dark: #151932;
+      --card-hover: #1a1f3a;
+      --text-light: #e8edf4;
+      --text-muted: #8892b0;
+      --accent-primary: #00f5ff;
+      --accent-secondary: #7c3aed;
+      --accent-gradient: linear-gradient(135deg, #00f5ff 0%, #7c3aed 100%);
+      --success: #10b981;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 20px 60px rgba(0, 245, 255, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.light-mode {
+      --bg-dark: #f8fafc;
+      --bg-darker: #ffffff;
+      --card-dark: #ffffff;
+      --card-hover: #f1f5f9;
+      --text-light: #0f172a;
+      --text-muted: #475569;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 60px rgba(124, 58, 237, 0.1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 14, 39, 0.8);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    body.light-mode header {
+      background: rgba(248, 250, 252, 0.9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0, 245, 255, 0.3);
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    .brand-text h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.125rem;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav.desktop {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    nav.desktop a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.625rem 1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    nav.desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 80%;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: var(--transition);
+    }
+
+    nav.desktop a:hover {
+      color: var(--accent-primary);
+    }
+
+    nav.desktop a:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.625rem;
+      border-radius: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger .bar {
+      width: 24px;
+      height: 2px;
+      background: var(--text-light);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--card-dark);
+      border-radius: 0 0 20px 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .mobile-nav.open {
+      max-height: 500px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 1rem;
+      color: var(--text-light);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .mobile-nav a:hover {
+      background: var(--card-hover);
+      color: var(--accent-primary);
+      transform: translateX(8px);
+    }
+
+    #hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px 2rem 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left {
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      color: var(--accent-primary);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero-badge i {
+      font-size: 0.75rem;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.875rem 1.75rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 245, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 245, 255, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+    }
+
+    .btn-ghost:hover {
+      background: var(--card-dark);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .profile-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+    }
+
+    .profile-glow {
+      position: absolute;
+      inset: -20px;
+      background: var(--accent-gradient);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      filter: blur(40px);
+      opacity: 0.3;
+      animation: morphing 8s ease-in-out infinite;
+    }
+
+    @keyframes morphing {
+      0%, 100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+      50% {
+        border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+      }
+    }
+
+    .profile-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+
+    .profile-wrap:hover {
+      transform: scale(1.05);
+      border-radius: 50%;
+    }
+
+    .profile-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--accent-gradient);
+      border-radius: 2px;
+    }
+
+    #about {
+      background: var(--card-dark);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+      max-width: 1200px;
+    }
+
+    #about p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .skill:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(0, 245, 255, 0.2);
+    }
+
+    .skill:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(0, 245, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--accent-primary);
+      transition: var(--transition);
+    }
+
+    .skill:hover .skill-icon {
+      transform: scale(1.1) rotate(5deg);
+      background: rgba(0, 245, 255, 0.2);
+    }
+
+    .skill h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-primary);
+    }
+
+    .cert-img {
+      width: 100px;
+      height: 70px;
+      border-radius: 12px;
+      object-fit: contain;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cert-meta {
+      flex: 1;
+    }
+
+    .cert-meta strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cert-meta small {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .edu-item {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .edu-item:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .edu-icon {
+      font-size: 2.5rem;
+      color: var(--accent-primary);
+    }
+
+    .edu-content h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-content p {
+      color: var(--text-muted);
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-primary);
+    }
+
+    .contact-card i {
+      font-size: 2rem;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-card a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .contact-card a:hover {
+      color: var(--accent-primary);
+    }
+
+    .contact-form {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+  
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      -webkit-backdrop-filter: blur(10px);
+       backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      max-width: 90%;
+      height: auto;
+      max-height: 100%;
+      border-radius: 20px;
+      overflow: visible;
+      box-shadow: var(--shadow-lg);
+      animation: scaleIn 0.3s ease;
+      background: transparent;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 4rem;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .scroll-top.visible {
+      display: flex;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 1024px) {
+      #hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .profile-container {
+        width: 300px;
+        height: 300px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .cta-row {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav.desktop {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      section {
+        padding: 3rem 1rem;
+      }
+
+      section h2 {
+        font-size: 2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .skills-grid,
+      .project-grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-container {
+        width: 250px;
+        height: 250px;
+      }
+
+      #about {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    img {
+      opacity: 0;
+      animation: imageLoad 0.5s ease forwards;
+    }
+
+    @keyframes imageLoad {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">SR</div>
+        <div class="brand-text">
+          <h4>Sahar Reda</h4>
+          <p>Network Security Specialist</p>
+        </div>
+      </div>
+
+      <nav class="desktop">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certs">Certificates</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="controls">
+        <button id="themeToggle" class="icon-btn" title="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certs">Certificates</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <i class="fas fa-shield-alt"></i>
+        <span>Available for Opportunities</span>
+      </div>
+      <h1>Sahar Reda Helmy El Ghareb</h1>
+      <p class="hero-subtitle">
+        Network Security Specialist passionate about building secure, resilient infrastructures. 
+        Specializing in firewall configurations, traffic analysis, and incident response.
+      </p>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">
+          <i class="fas fa-envelope"></i>
+          Get in Touch
+        </a>
+        <a href="#projects" class="btn btn-ghost">
+          <i class="fas fa-code"></i>
+          View Projects
+        </a>
+        <a href="Sahar_Reda_Helmy_El_Ghareb_Network_Security_Portfolio.pdf" id="downloadPDF" class="btn btn-ghost">
+          <i class="fas fa-file-pdf"></i>
+          Download CV
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="profile-container">
+        <div class="profile-glow"></div>
+        <div class="profile-wrap">
+          <img src="WhatsApp Image 2025-11-01 at 21.22.14_3843efe9.jpg" alt="Sahar Reda">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a dedicated Network Security Specialist with extensive hands-on experience in secure network design, 
+      firewall configuration, and traffic analysis. With certifications in CCNA and Fortinet, I combine theoretical 
+      knowledge with practical skills to design and defend network infrastructures. Currently advancing my expertise 
+      in Linux system security and ethical hacking to provide comprehensive defensive strategies for modern cyber threats.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-network-wired"></i>
+        </div>
+        <div>
+          <h4>Network Configuration</h4>
+          <p>Expert in Cisco routers & switches, VLANs, routing protocols, and network segmentation</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div>
+          <h4>Firewall Management</h4>
+          <p>FortiGate configuration, policy optimization, IDS/IPS deployment and threat mitigation</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <div>
+          <h4>Access Control</h4>
+          <p>ACL implementation, multi-factor authentication, and role-based access control (RBAC)</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fab fa-linux"></i>
+        </div>
+        <div>
+          <h4>Linux Security</h4>
+          <p>Server hardening, SELinux, iptables configuration, and security auditing</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <div>
+          <h4>Traffic Analysis</h4>
+          <p>Wireshark proficiency, packet inspection, anomaly detection, and forensic analysis</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-crosshairs"></i>
+        </div>
+        <div>
+          <h4>Penetration Testing</h4>
+          <p>Nmap scanning, vulnerability assessment, exploitation techniques, and CTF challenges</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div>
+          <h4>Incident Response</h4>
+          <p>Security playbooks, threat hunting, log analysis, and rapid mitigation strategies</p>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">
+          <i class="fas fa-code"></i>
+        </div>
+        <div>
+          <h4>Scripting & Automation</h4>
+          <p>Python for security automation, Bash scripting, and network automation tools</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3><i class="fas fa-project-diagram"></i> Secure LAN Design</h3>
+        <p>
+          Designed and implemented a multi-layer secure LAN using Cisco Packet Tracer. Features include 
+          VLAN segmentation, inter-VLAN routing, ACL enforcement, NAT configuration, and simulated attack 
+          scenarios validated through Wireshark analysis. Documented complete network topology and security policies.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3><i class="fas fa-fire"></i> FortiGate Security Lab</h3>
+        <p>
+          Built comprehensive security lab environment featuring FortiGate firewall deployment, UTM policy 
+          implementation, IDS/IPS rule tuning, and real-time threat detection. Documented mitigation strategies 
+          for common attack vectors including DDoS, port scanning, and malware infiltration attempts.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3><i class="fas fa-chart-line"></i> Traffic Analysis Playbook</h3>
+        <p>
+          Developed detailed incident response playbook for network traffic analysis using Wireshark. 
+          Created detection workflows for suspicious patterns including port scans, data exfiltration, 
+          DNS tunneling, and C2 communications. Integrated alert generation and escalation procedures.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3><i class="fas fa-server"></i> Linux Security Hardening</h3>
+        <p>
+          Implemented comprehensive security hardening on Linux servers including firewall configuration, 
+          SSH key management, fail2ban deployment, and automated security updates. Created baseline 
+          security configurations and audit checklists for enterprise environments.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3><i class="fas fa-bug"></i> Vulnerability Assessment Framework</h3>
+        <p>
+          Designed automated vulnerability scanning framework using Nmap, OpenVAS, and custom Python scripts. 
+          Generates comprehensive reports with risk ratings, remediation priorities, and compliance mapping 
+          to industry standards (NIST, CIS).
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h3><i class="fas fa-database"></i> Security Operations Dashboard</h3>
+        <p>
+          Created real-time security monitoring dashboard aggregating logs from multiple sources. 
+          Visualizes threat intelligence, incident metrics, and compliance status. Implements automated 
+          alerting for critical security events and anomalies.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card" data-cert="fortinet">
+        <img src="forienet.jpg" alt="Fortinet" class="cert-img">
+        <div class="cert-meta">
+          <strong>Fortinet Cybersecurity</strong>
+          <small>NTI • 2025 • Score: 95.5% • 120 hours</small>
+        </div>
+        <button  title="preview" class="icon-btn view-cert">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <div class="cert-card" data-cert="ccna">
+        <!-- <img src="" alt="CCNA" class="cert-img"> -->
+        <div class="cert-meta">
+          <strong>CCNA - Cisco Certified</strong>
+          <small>Cisco Networking Academy • 2024</small>
+        </div>
+        <button title="preview" class="icon-btn view-cert">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <div class="cert-card" data-cert="web">
+        <!-- <img src="" alt="Web Development" class="cert-img"> -->
+        <div class="cert-meta">
+          <strong>Web Development</strong>
+          <small>Professional Training • 2025</small>
+        </div>
+        <button  title="preview" class="icon-btn view-cert">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education & Training</h2>
+    
+    <div class="edu-item">
+      <i class="fas fa-university edu-icon"></i>
+      <div class="edu-content">
+        <h4>Mansoura University</h4>
+        <p>B.Sc. Computer & Information Science (Cybersecurity Track)</p>
+        <p style="color: var(--accent-primary); font-weight: 600;">Expected Graduation: 2027</p>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <i class="fas fa-certificate edu-icon"></i>
+      <div class="edu-content">
+        <h4>Cisco Networking Academy</h4>
+        <p>Cisco Certified Network Associate (CCNA)</p>
+        <p style="color: var(--text-muted);">Completed 2024</p>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <i class="fas fa-shield-alt edu-icon"></i>
+      <div class="edu-content">
+        <h4>Fortinet Cybersecurity Training</h4>
+        <p>National Telecommunication Institute (NTI) Summer Program</p>
+        <p style="color: var(--success); font-weight: 600;">Score: 95.5% • 120 Training Hours • 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get In Touch</h2>
+    
+    <div class="contact-cards">
+      <div class="contact-card">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <a href="mailto:saharothman911975@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <i class="fab fa-linkedin"></i>
+        <div>
+          <a  rel="noopener" href="https://linkedin.com/in/sahar-reda-b47b21386/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <a rel="noopener" href="https://wa.me/2001026227990" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+<!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+      <div class="contact-card">
+        <i class="fab fa-github"></i>
+        <div>
+          <a href="https://github.com/sahar1975" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required placeholder="mohamed">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" required placeholder="mohamed@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" required placeholder="Tell me about your project or opportunity..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-paper-plane"></i>
+          Send Message via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 made by samah mohamed
+    <a href="https://www.linkedin.com/in/samah-mohamed25/" target="_blank" title="LinkedIn">
+      <i class="fa-brands fa-linkedin"></i>
+    </a>
+</p>
+      
+      <p> Sahar Reda Helmy El Ghareb • Network Security Specialist usage premitted under contract </p>
+  </footer>
+
+  <div id="modal" class="modal">
+    <button class="modal-close" id="modalClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-content">
+      <img src="" alt="Certificate" id="modalImg">
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const mobileNav = document.getElementById('mobileNav');
+          const hamburger = document.getElementById('hamburger');
+          mobileNav.classList.remove('open');
+          hamburger.classList.remove('active');
+        }
+      });
+    });
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('open');
+      }
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      body.classList.add('light-mode');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const isLight = body.classList.contains('light-mode');
+      themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalClose = document.getElementById('modalClose');
+    
+    document.querySelectorAll('.view-cert').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = e.target.closest('.cert-card');
+        const certType = card.dataset.cert;
+        
+        const certImages = {
+          'fortinet': 'forienet.jpg',
+          'ccna': '',
+          'web': ''
+        };
+        
+        modalImg.src = certImages[certType] || 'https://via.placeholder.com/800x600';
+        modal.classList.add('open');
+      });
+    });
+    
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      if (!name || !email || !message) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      const whatsappMessage = `*New Contact from Portfolio*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
+      
+      window.open(`https://wa.me/201026227990?text=${whatsappMessage}`, '_blank');
+      
+      contactForm.reset();
+    });
+
+    document.getElementById('downloadCV').addEventListener('click', () => {
+    });
+
+    document.getElementById('downloadPDF').addEventListener('click', (e) => {
+      e.preventDefault();
+    });
+
+    const scrollTop = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollTop.classList.add('visible');
+      } else {
+        scrollTop.classList.remove('visible');
+      }
+    });
+    
+    scrollTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .skill, .project-card, .cert-card, .edu-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.src = '';
+      });
+    });
+  </script>
+</body>
+</html>
